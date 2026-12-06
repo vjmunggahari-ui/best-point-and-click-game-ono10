@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira's Last Lantern — a point-and-click night-market tale</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #140b26; }
+  #stage { position: fixed; inset: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: default; }
+  #game.hover { cursor: pointer; }
+  #titlebar {
+    position: absolute; top: 0; left: 0; right: 0; padding: 10px 18px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font: 600 15px/1.2 Georgia, serif; color: #ffe9b0; letter-spacing: .04em;
+    text-shadow: 0 1px 6px #000; pointer-events: none;
+  }
+  #titlebar .hint { font: italic 13px Georgia, serif; color: #ffd98a; opacity: .85; }
+  #dialogue {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 86px; width: min(880px, 92%);
+    background: rgba(24, 12, 44, .88); border: 1px solid #b98a3e; border-radius: 12px;
+    padding: 10px 16px; color: #fff3d6; font: italic 17px/1.45 Georgia, serif;
+    box-shadow: 0 4px 24px rgba(0,0,0,.55); min-height: 48px;
+  }
+  #dialogue b { color: #ffd166; font-style: normal; }
+  #inventory {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; width: min(880px, 92%);
+    display: flex; gap: 10px; align-items: center;
+    background: rgba(20, 10, 38, .82); border: 1px solid #7a5a2e; border-radius: 12px; padding: 8px 12px;
+  }
+  #inventory .label { color: #d9b877; font: 600 12px/1 Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
+  .slot {
+    width: 56px; height: 56px; border-radius: 10px; border: 2px dashed #6b5228;
+    background: rgba(255, 220, 140, .06); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #ffe9b0; cursor: pointer;
+    font: 11px/1.1 Georgia, serif; text-align: center; padding: 2px;
+  }
+  .slot.full { border-style: solid; border-color: #d9a441; background: rgba(255, 200, 90, .14); }
+  .slot.selected { outline: 3px solid #ffe9b0; outline-offset: 2px; background: rgba(255, 200, 90, .28); }
+  .slot .glyph { font-size: 26px; line-height: 1; }
+  #restart {
+    margin-left: auto; background: #d9a441; color: #2a1600; border: none; border-radius: 10px;
+    font: 700 14px Georgia, serif; padding: 10px 16px; cursor: pointer; display: none;
+  }
+  #restart:hover { background: #ffd166; }
+  #win {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; pointer-events: none;
+  }
+  #win .card {
+    background: rgba(24, 12, 44, .92); border: 2px solid #ffd166; border-radius: 18px; padding: 28px 40px;
+    color: #fff3d6; box-shadow: 0 8px 48px rgba(0,0,0,.7); max-width: 560px;
+  }
+  #win h1 { margin: 0 0 8px; font: 700 34px Georgia, serif; color: #ffd166; }
+  #win p { margin: 6px 0; font: italic 17px/1.5 Georgia, serif; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Mira's Last Lantern: a night-market stall. Click the cat, the tea chest and the sleeping sailor to wake the market."></canvas>
+  <div id="titlebar"><span>MIRA'S LAST LANTERN</span><span class="hint">click what glows &mdash; the cat knows things</span></div>
+  <div id="dialogue"><b>Mira:</b> <span id="line">Welcome to the last stall still lit. He's been asleep since Tuesday &mdash; only moon tea wakes him, and the chest it sleeps in is locked. The key? The cat sits on it. Don't ask.</span></div>
+  <div id="inventory">
+    <span class="label">Satchel</span>
+    <button class="slot" id="slot0" type="button" aria-label="inventory slot 1"></button>
+    <button class="slot" id="slot1" type="button" aria-label="inventory slot 2"></button>
+    <span id="invhint" style="color:#c9a86a;font:italic 13px Georgia,serif">click an object to hold it, then click a glowing spot</span>
+    <button id="restart" type="button">Play again &#8635;</button>
+  </div>
+  <div id="win"><div class="card">
+    <h1>The market wakes up!</h1>
+    <p id="winline">The sailor laughs, the great paper lantern catches light, and every stall down the lane opens its shutters one by one.</p>
+    <p><b>Mira:</b> &ldquo;See? One cup of moon tea and the whole night comes back.&rdquo;</p>
+  </div></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
